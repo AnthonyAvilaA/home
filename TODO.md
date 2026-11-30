@@ -1,6 +1,6 @@
 # TODO — "Hogar": app modular para la convivencia
 
-> **Estado:** Fase 0 (preparación) · **Actualizado:** 2026-11-29
+> **Estado:** Fase 1 completada · **Actualizado:** 2026-11-30
 > **Regla de oro:** una rebanada vertical por iteración (base de datos → API → UI → prueba → commit). No abras la siguiente fase hasta cumplir el criterio de "Hecho" de la actual.
 > 
 > Este archivo es la fuente de verdad del proyecto. Marca las casillas y anota las decisiones que cambies.
@@ -254,11 +254,11 @@ git commit -m "chore: scaffold monorepo with web, api and postgres"
 
 ### Fase 0 — Preparación (1-2 días)
 
-- [ ] Instalar Docker Desktop y verificar `docker compose version`.
-- [ ] Crear repositorio en GitHub (privado al inicio; lo harás público al terminar el MVP).
-- [ ] Instalar extensiones de VS Code.
-- [ ] Crear `README.md` mínimo: qué es, requisitos y cómo arrancar.
-- [ ] Leer los conceptos de la fase: contenedores, imágenes, volúmenes y `docker compose`.
+- [x] Instalar Docker Desktop y verificar `docker compose version`.
+- [x] Crear repositorio en GitHub (privado al inicio; lo harás público al terminar el MVP).
+- [x] Instalar extensiones de VS Code.
+- [x] Crear `README.md` mínimo: qué es, requisitos y cómo arrancar.
+- [x] Leer los conceptos de la fase: contenedores, imágenes, volúmenes y `docker compose`.
 
 **Hecho:** `docker compose version` funciona y el repo existe en GitHub.
 
@@ -266,14 +266,14 @@ git commit -m "chore: scaffold monorepo with web, api and postgres"
 
 ### Fase 1 — Esqueleto del monorepo (2-3 días)
 
-- [ ] Inicializar git, `package.json` raíz y `.gitignore`.
-- [ ] Scaffold de `apps/web` con Vite y de `apps/api` con Nest.
-- [ ] Configurar proxy de Vite y prefijo global de Nest.
-- [ ] Añadir `docker-compose.yml` con PostgreSQL y volumen persistente.
-- [ ] Endpoint `GET /api/health` que responda `{ status: "ok" }`.
-- [ ] Página web que consuma `/api/health` y muestre el estado.
-- [ ] Instalar Tailwind: `npm install -w apps/web -D tailwindcss @tailwindcss/vite`, añadir el plugin en `vite.config.ts` y dejar `src/index.css` con `@import "tailwindcss";`.
-- [ ] Scripts `dev`, `build`, `db:up` funcionando desde la raíz.
+- [x] Inicializar git, `package.json` raíz y `.gitignore`.
+- [x] Scaffold de `apps/web` con Vite y de `apps/api` con Nest.
+- [x] Configurar proxy de Vite y prefijo global de Nest.
+- [x] Añadir `docker-compose.yml` con PostgreSQL y volumen persistente.
+- [x] Endpoint `GET /api/health` que responda `{ status: "ok" }`.
+- [x] Página web que consuma `/api/health` y muestre el estado.
+- [x] Instalar Tailwind: `npm install -w apps/web -D tailwindcss @tailwindcss/vite`, añadir el plugin en `vite.config.ts` y dejar `src/index.css` con `@import "tailwindcss";`.
+- [x] Scripts `dev`, `build`, `db:up` funcionando desde la raíz.
 
 **Hecho:** en un clon limpio, `npm install` + `npm run db:up` + `npm run dev` levanta web y API.
 

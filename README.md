@@ -2,7 +2,7 @@
 
 Aplicación modular para la convivencia: cada persona tiene un espacio personal y comparte un hogar con el resto. El objetivo a largo plazo es un motor de bloques reutilizables (listas, turnos, notas, recetas) que se instancian con configuración y datos propios.
 
-> **Estado:** esqueleto inicial (fases 0-1). Todavía no hay funcionalidades de negocio, autenticación ni bloques.
+> **Estado:** Fase 1 completada.
 
 ## Stack
 
@@ -65,35 +65,36 @@ home/
 ### URLs
 
 - Web: <http://localhost:5173>
-- API: <http://localhost:3000/api> (de momento responde `Hello World!`; el health check llega en la fase 1)
+- API: <http://localhost:3000/api> (responde `Hello World!`)
+- Health: <http://localhost:3000/api/health> (responde `{"status":"ok"}`)
 
 Vite redirige `/api` a la API, así que el navegador no necesita lidiar con CORS en desarrollo.
 
 ## Scripts
 
-| Comando | Qué hace |
-|---|---|
-| `npm run dev` | Arranca API y web en paralelo con `concurrently`. |
-| `npm run dev:api` | Arranca solo NestJS en modo watch. |
-| `npm run dev:web` | Arranca solo Vite. |
-| `npm run build` | Compila la API y luego la web. |
-| `npm run db:up` | Levanta el contenedor de PostgreSQL. |
+| Comando           | Qué hace                                                |
+| ----------------- | ------------------------------------------------------- |
+| `npm run dev`     | Arranca API y web en paralelo con `concurrently`.       |
+| `npm run dev:api` | Arranca solo NestJS en modo watch.                      |
+| `npm run dev:web` | Arranca solo Vite.                                      |
+| `npm run build`   | Compila la API y luego la web.                          |
+| `npm run db:up`   | Levanta el contenedor de PostgreSQL.                    |
 | `npm run db:down` | Detiene los contenedores y la red; conserva el volumen. |
-| `npm run db:logs` | Sigue los logs de PostgreSQL. |
+| `npm run db:logs` | Sigue los logs de PostgreSQL.                           |
 
 > `docker compose down -v` elimina también el volumen `hogar_pgdata` y, con él, los datos. Úsalo solo cuando quieras reiniciar la base desde cero.
 
 ## Variables de entorno
 
-| Variable | Descripción | Valor por defecto |
-|---|---|---|
+| Variable       | Descripción                       | Valor por defecto                                   |
+| -------------- | --------------------------------- | --------------------------------------------------- |
 | `DATABASE_URL` | Cadena de conexión de PostgreSQL. | `postgresql://hogar:hogar_dev@localhost:5432/hogar` |
-| `PORT` | Puerto de la API. | `3000` |
+| `PORT`         | Puerto de la API.                 | `3000`                                              |
 
 ## Estado del proyecto
 
-- Fase 0: Docker y repositorio listos; falta cerrar la checklist de preparación.
-- Fase 1: monorepo, scaffolds, proxy y PostgreSQL declarados. Pendientes el endpoint `/api/health`, Tailwind y la verificación en un clon limpio.
+- Fase 0: completada (Docker, repositorio y README).
+- Fase 1: completada (monorepo, scaffolds, proxy, PostgreSQL, `/api/health`, Tailwind y consumo desde la web).
 - Fase 2 en adelante: esquema Drizzle, migraciones, seed y modelo de datos.
 
 El plan completo, las decisiones técnicas y el alcance del MVP están en [`TODO.md`](./TODO.md).
